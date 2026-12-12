@@ -1,6 +1,6 @@
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="header-svg"><img src="art/header.svg" alt="Monospace Lightkey API 0.5.0" width="92%" height="589" align="top"></a></div>
 
-<div id="authenticated-connection"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="section-authenticated-connection-svg"><img src="art/section-authenticated-connection.svg" alt="Authenticated Connection" width="92%" height="717" align="top"></a></div>
+<div id="connection"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="section-connection-svg"><img src="art/section-connection.svg" alt="Connection" width="92%" height="717" align="top"></a></div>
 
 <div id="tag-fixtures"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="tag-fixtures-svg"><img src="art/tag-fixtures.svg" alt="Operation Fixtures. Read the fixtures of the open Lightkey project and their live state." width="92%" height="82" align="top"></a></div>
 

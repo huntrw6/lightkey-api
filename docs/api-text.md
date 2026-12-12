@@ -26,13 +26,13 @@ License: [GNU GPL v3.0](https://spdx.org/licenses/GPL-3.0-only.html)
 
 ## Contents
 
-- [Authenticated Connection](#authenticated-connection)
+- [Connection](#connection)
 - [Operation Fixtures](#operation-fixtures) (6)
 - [Operation Takes](#operation-takes) (6)
 - [Operation Status](#operation-status) (3)
 - [Errors](#errors)
 
-## Authenticated Connection
+## Connection
 
 ### Base URL
 
