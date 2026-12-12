@@ -40,9 +40,9 @@ servers:
 security: []
 tags:
   - name: Fixtures
-    description: Read the fixtures of the open Lightkey project and their live state.
+    description: Read the fixtures and their live state.
   - name: Takes
-    description: Record changes in OSC format, then read or delete the saved takes.
+    description: Record changes, then read or delete the takes.
   - name: Status
     description: Read the health of the agent and of the live stream.
 paths:
@@ -50,7 +50,7 @@ paths:
     get:
       operationId: listFixtures
       tags: [Fixtures]
-      summary: Returns every fixture of the open project.
+      summary: Lists the fixtures.
       description: Returns the name, profile, universe, address, and properties of each fixture.
       responses:
         "200":
@@ -90,7 +90,7 @@ paths:
     get:
       operationId: getFixtureState
       tags: [Fixtures]
-      summary: Returns the state of every fixture now.
+      summary: Gets the state.
       description: |
         Returns the decoded properties of every fixture. A fixture lists only the properties that its profile has.
         Values are 0 to 1. The `panAngle` and `tiltAngle` values are degrees, with the same zero as Lightkey OSC.
@@ -121,7 +121,7 @@ paths:
     get:
       operationId: getFixtureOsc
       tags: [Fixtures]
-      summary: Returns Lightkey OSC commands that give the current state.
+      summary: Gets OSC output.
       description: Returns the OSC commands that make Lightkey show the same state as the fixtures show now.
       parameters:
         - name: fixture
@@ -160,7 +160,7 @@ paths:
     get:
       operationId: getFixtureLog
       tags: [Fixtures]
-      summary: Returns the changes after a number.
+      summary: Gets the changes.
       description: Returns the fixture changes with a `seq` above the `since` value. Each change has the Lightkey OSC commands for it.
       parameters:
         - name: since
@@ -344,7 +344,7 @@ paths:
     post:
       operationId: stopRecording
       tags: [Takes]
-      summary: Stops the take and saves it.
+      summary: Stops the take.
       description: Stops the take that records now and saves it as a file in the `takes` folder. Send an empty body.
       responses:
         "200":
@@ -507,7 +507,7 @@ paths:
     get:
       operationId: getHealth
       tags: [Status]
-      summary: Returns the health of the agent.
+      summary: Returns the health.
       description: |
         Tells you whether the agent runs, whether Lightkey sends DMX, and whether the fixture map matches the open project.
         A helper older than 0.5.0 has no `version`.
@@ -573,7 +573,7 @@ paths:
     get:
       operationId: getTime
       tags: [Status]
-      summary: Returns the clock of the Lightkey Mac.
+      summary: Returns the Mac clock.
       description: Use this request to measure the clock offset between your computer and the Lightkey Mac.
       responses:
         "200":
@@ -590,7 +590,7 @@ paths:
     get:
       operationId: getRelayStatus
       tags: [Status]
-      summary: Returns the status of the live stream.
+      summary: Returns the stream status.
       description: Tells you about the UDP stream of changes. `docs/relay.md` describes the stream.
       responses:
         "200":

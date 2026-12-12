@@ -63,10 +63,10 @@ This API has no authentication. Send each request without credentials.
 
 ## Operation Fixtures
 
-Read the fixtures of the open Lightkey project and their live state.
+Read the fixtures and their live state.
 
 <details>
-<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures</code> &nbsp;Returns every fixture of the open project.</summary>
+<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures</code> &nbsp;Lists the fixtures.</summary>
 
 Returns the name, profile, universe, address, and properties of each fixture.
 
@@ -141,7 +141,7 @@ curl -X GET 'http://127.0.0.1:8770/fixtures'
 </details>
 
 <details>
-<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures/state</code> &nbsp;Returns the state of every fixture now.</summary>
+<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures/state</code> &nbsp;Gets the state.</summary>
 
 Returns the decoded properties of every fixture. A fixture lists only the properties that its profile has.
 Values are 0 to 1. The `panAngle` and `tiltAngle` values are degrees, with the same zero as Lightkey OSC.
@@ -199,7 +199,7 @@ curl -X GET 'http://127.0.0.1:8770/fixtures/state'
 </details>
 
 <details>
-<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures/osc</code> &nbsp;Returns Lightkey OSC commands that give the current state.</summary>
+<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures/osc</code> &nbsp;Gets OSC output.</summary>
 
 Returns the OSC commands that make Lightkey show the same state as the fixtures show now.
 
@@ -261,7 +261,7 @@ curl -X GET 'http://127.0.0.1:8770/fixtures/osc'
 </details>
 
 <details>
-<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures/log</code> &nbsp;Returns the changes after a number.</summary>
+<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/fixtures/log</code> &nbsp;Gets the changes.</summary>
 
 Returns the fixture changes with a `seq` above the `since` value. Each change has the Lightkey OSC commands for it.
 
@@ -430,7 +430,7 @@ curl -X POST 'http://127.0.0.1:8770/fixtures/refresh'
 
 ## Operation Takes
 
-Record changes in OSC format, then read or delete the saved takes.
+Record changes, then read or delete the takes.
 
 <details>
 <summary><img src="badges/post.svg" alt="POST" height="22" align="absmiddle"> <code>/record/start</code> &nbsp;Starts a take.</summary>
@@ -496,7 +496,7 @@ curl -X POST 'http://127.0.0.1:8770/record/start' \
 </details>
 
 <details>
-<summary><img src="badges/post.svg" alt="POST" height="22" align="absmiddle"> <code>/record/stop</code> &nbsp;Stops the take and saves it.</summary>
+<summary><img src="badges/post.svg" alt="POST" height="22" align="absmiddle"> <code>/record/stop</code> &nbsp;Stops the take.</summary>
 
 Stops the take that records now and saves it as a file in the `takes` folder. Send an empty body.
 
@@ -766,7 +766,7 @@ curl -X DELETE 'http://127.0.0.1:8770/takes/{name}'
 Read the health of the agent and of the live stream.
 
 <details>
-<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/health</code> &nbsp;Returns the health of the agent.</summary>
+<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/health</code> &nbsp;Returns the health.</summary>
 
 Tells you whether the agent runs, whether Lightkey sends DMX, and whether the fixture map matches the open project.
 A helper older than 0.5.0 has no `version`.
@@ -844,7 +844,7 @@ curl -X GET 'http://127.0.0.1:8770/health'
 </details>
 
 <details>
-<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/time</code> &nbsp;Returns the clock of the Lightkey Mac.</summary>
+<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/time</code> &nbsp;Returns the Mac clock.</summary>
 
 Use this request to measure the clock offset between your computer and the Lightkey Mac.
 
@@ -878,7 +878,7 @@ curl -X GET 'http://127.0.0.1:8770/time'
 </details>
 
 <details>
-<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/relay</code> &nbsp;Returns the status of the live stream.</summary>
+<summary><img src="badges/get.svg" alt="GET" height="22" align="absmiddle"> <code>/relay</code> &nbsp;Returns the stream status.</summary>
 
 Tells you about the UDP stream of changes. `docs/relay.md` describes the stream.
 

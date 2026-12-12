@@ -2,10 +2,10 @@
 
 <div id="connection"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="section-connection-svg"><img src="art/section-connection.svg" alt="Connection" width="92%" height="717" align="top"></a></div>
 
-<div id="tag-fixtures"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="tag-fixtures-svg"><img src="art/tag-fixtures.svg" alt="Operation Fixtures. Read the fixtures of the open Lightkey project and their live state." width="92%" height="82" align="top"></a></div>
+<div id="tag-fixtures"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="tag-fixtures-svg"><img src="art/tag-fixtures.svg" alt="Operation Fixtures. Read the fixtures and their live state." width="92%" height="82" align="top"></a></div>
 
 <details id="op-listfixtures">
-<summary><a name="op-listfixtures-row-svg"><img src="art/op-listfixtures-row.svg" alt="GET /fixtures. Returns every fixture of the open project." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-listfixtures-row-svg"><img src="art/op-listfixtures-row.svg" alt="GET /fixtures. Lists the fixtures." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-listfixtures-body-svg"><img src="art/op-listfixtures-body.svg" alt="Returns the name, profile, universe, address, and properties of each fixture. Responses: 200, 403, 409" width="92%" height="1762" align="top"></a></div>
 
@@ -62,7 +62,7 @@ curl -X GET 'http://127.0.0.1:8770/fixtures'
 </details>
 
 <details id="op-getfixturestate">
-<summary><a name="op-getfixturestate-row-svg"><img src="art/op-getfixturestate-row.svg" alt="GET /fixtures/state. Returns the state of every fixture now." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-getfixturestate-row-svg"><img src="art/op-getfixturestate-row.svg" alt="GET /fixtures/state. Gets the state." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-getfixturestate-body-svg"><img src="art/op-getfixturestate-body.svg" alt="Returns the decoded properties of every fixture. A fixture lists only the properties that its profile has.
 Values are 0 to 1. The panAngle and tiltAngle values are degrees, with the same zero as Lightkey OSC.
@@ -110,7 +110,7 @@ curl -X GET 'http://127.0.0.1:8770/fixtures/state'
 </details>
 
 <details id="op-getfixtureosc">
-<summary><a name="op-getfixtureosc-row-svg"><img src="art/op-getfixtureosc-row.svg" alt="GET /fixtures/osc. Returns Lightkey OSC commands that give the current state." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-getfixtureosc-row-svg"><img src="art/op-getfixtureosc-row.svg" alt="GET /fixtures/osc. Gets OSC output." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-getfixtureosc-body-svg"><img src="art/op-getfixtureosc-body.svg" alt="Returns the OSC commands that make Lightkey show the same state as the fixtures show now. Parameters: fixture Responses: 200, 403, 409" width="92%" height="1596" align="top"></a></div>
 
@@ -152,7 +152,7 @@ curl -X GET 'http://127.0.0.1:8770/fixtures/osc'
 </details>
 
 <details id="op-getfixturelog">
-<summary><a name="op-getfixturelog-row-svg"><img src="art/op-getfixturelog-row.svg" alt="GET /fixtures/log. Returns the changes after a number." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-getfixturelog-row-svg"><img src="art/op-getfixturelog-row.svg" alt="GET /fixtures/log. Gets the changes." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-getfixturelog-body-svg"><img src="art/op-getfixturelog-body.svg" alt="Returns the fixture changes with a seq above the since value. Each change has the Lightkey OSC commands for it. Parameters: since Responses: 200, 400, 403, 409" width="92%" height="1985" align="top"></a></div>
 
@@ -265,7 +265,7 @@ curl -X POST 'http://127.0.0.1:8770/fixtures/refresh'
 
 </details>
 
-<div id="tag-takes"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="tag-takes-svg"><img src="art/tag-takes.svg" alt="Operation Takes. Record changes in OSC format, then read or delete the saved takes." width="92%" height="82" align="top"></a></div>
+<div id="tag-takes"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="tag-takes-svg"><img src="art/tag-takes.svg" alt="Operation Takes. Record changes, then read or delete the takes." width="92%" height="82" align="top"></a></div>
 
 <details id="op-startrecording">
 <summary><a name="op-startrecording-row-svg"><img src="art/op-startrecording-row.svg" alt="POST /record/start. Starts a take." width="92%" height="38" align="middle"></a></summary>
@@ -312,7 +312,7 @@ curl -X POST 'http://127.0.0.1:8770/record/start' \
 </details>
 
 <details id="op-stoprecording">
-<summary><a name="op-stoprecording-row-svg"><img src="art/op-stoprecording-row.svg" alt="POST /record/stop. Stops the take and saves it." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-stoprecording-row-svg"><img src="art/op-stoprecording-row.svg" alt="POST /record/stop. Stops the take." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-stoprecording-body-svg"><img src="art/op-stoprecording-body.svg" alt="Stops the take that records now and saves it as a file in the takes folder. Send an empty body. Responses: 200, 403, 409" width="92%" height="1044" align="top"></a></div>
 
@@ -492,7 +492,7 @@ curl -X DELETE 'http://127.0.0.1:8770/takes/{name}'
 <div id="tag-status"><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="tag-status-svg"><img src="art/tag-status.svg" alt="Operation Status. Read the health of the agent and of the live stream." width="92%" height="82" align="top"></a></div>
 
 <details id="op-gethealth">
-<summary><a name="op-gethealth-row-svg"><img src="art/op-gethealth-row.svg" alt="GET /health. Returns the health of the agent." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-gethealth-row-svg"><img src="art/op-gethealth-row.svg" alt="GET /health. Returns the health." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-gethealth-body-svg"><img src="art/op-gethealth-body.svg" alt="Tells you whether the agent runs, whether Lightkey sends DMX, and whether the fixture map matches the open project.
 A helper older than 0.5.0 has no version.
@@ -544,7 +544,7 @@ curl -X GET 'http://127.0.0.1:8770/health'
 </details>
 
 <details id="op-gettime">
-<summary><a name="op-gettime-row-svg"><img src="art/op-gettime-row.svg" alt="GET /time. Returns the clock of the Lightkey Mac." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-gettime-row-svg"><img src="art/op-gettime-row.svg" alt="GET /time. Returns the Mac clock." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-gettime-body-svg"><img src="art/op-gettime-body.svg" alt="Use this request to measure the clock offset between your computer and the Lightkey Mac. Responses: 200, 403" width="92%" height="575" align="top"></a></div>
 
@@ -570,7 +570,7 @@ curl -X GET 'http://127.0.0.1:8770/time'
 </details>
 
 <details id="op-getrelaystatus">
-<summary><a name="op-getrelaystatus-row-svg"><img src="art/op-getrelaystatus-row.svg" alt="GET /relay. Returns the status of the live stream." width="92%" height="38" align="middle"></a></summary>
+<summary><a name="op-getrelaystatus-row-svg"><img src="art/op-getrelaystatus-row.svg" alt="GET /relay. Returns the stream status." width="92%" height="38" align="middle"></a></summary>
 
 <div><a name="spacer-svg"><img src="art/spacer.svg" alt="" width="17" height="1" align="top"></a><a name="op-getrelaystatus-body-svg"><img src="art/op-getrelaystatus-body.svg" alt="Tells you about the UDP stream of changes. docs/relay.md describes the stream. Responses: 200, 403" width="92%" height="1341" align="top"></a></div>
 
