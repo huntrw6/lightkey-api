@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monospace Lightkey API</title>
+<style>
+/* API docs template.
+   Colors, fonts, and sizes are copied from openapi.propresenter.com (Swagger UI 3).
+   The page is always dark. Swagger has no dark theme, so only these values differ:
+     --text   Swagger slate #3b4151 is 1.6:1 on dark. Inverted to near-white.
+     --code   Swagger purple #9012fe is 2.9:1 on dark. Same hue, lighter.
+   Fonts are the generic `sans-serif` and `monospace`, exactly as Swagger sets them.
+   Change brand colors only through the custom properties in :root. */
+:root {
+  color-scheme: dark;
+  --bg: #1b1e26;
+  --band: #22262f;
+  --text: #e4e7ee;
+  --muted: #9aa1b2;
+  --line: rgba(228, 231, 238, 0.3);
+  --line-soft: rgba(228, 231, 238, 0.2);
+  --hover: rgba(255, 255, 255, 0.04);
+  --code-bg: rgba(255, 255, 255, 0.07);
+  --code: #b27bff;
+  --pre-bg: #333;
+  --link: #4990e2;
+  --req: #f93e3e;
+  --pill-version: #7d8492;
+  --pill-oas: #89bf04;
+  --pill-license: #4990e2;
+  --get: #61affe;
+  --post: #49cc90;
+  --put: #fca130;
+  --delete: #f93e3e;
+  --patch: #50e3c2;
+  --head: #9012fe;
+  --options: #0d5aa7;
+  --mono: monospace;
+  --sans: sans-serif;
+  --radius: 4px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--sans); }
+.wrap { max-width: 1460px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--link); transition: all 0.4s; }
+code, pre { font-family: var(--mono); }
+code { background: var(--code-bg); color: var(--code); border-radius: 4px; padding: 5px 7px; font-size: 14px; font-weight: 600; }
+td code, .constraints code, .computed code, .toc code { font-size: 12px; padding: 3px 5px; }
+pre { background: var(--pre-bg); color: #fff; border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 10px; overflow: auto; margin: 8px 0 14px; font-size: 12px; font-weight: 600; white-space: pre-wrap; word-break: break-word; }
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+h1, h2, h3, h4 { color: var(--text); line-height: 1.25; }
+h2 { font-size: 24px; margin: 40px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 24px; margin: 0; }
+
+/* Operation sub-headings: Swagger "section header" bar */
+h4 { display: block; font-size: 14px; font-weight: 700; margin: 20px -18px 10px; padding: 8px 20px; background: rgba(0, 0, 0, 0.25); box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1); }
+
+/* Header band */
+.hero { background: var(--band); padding: 36px 0 24px; border-bottom: 1px solid var(--line-soft); }
+.hero h1 { font-size: 36px; margin: 0 0 8px; }
+.pill { display: inline-block; position: relative; top: -5px; margin: 0 0 0 5px; padding: 2px 6px; border-radius: 57px; color: #fff; font: 700 10px/1.4 var(--sans); vertical-align: baseline; }
+.pill-version { background: var(--pill-version); }
+.pill-oas { background: var(--pill-oas); }
+.pill-license { background: var(--pill-license); text-decoration: none; }
+.oas-minor { font-weight: 400; }
+.lede { font-size: 16px; margin: 0 0 10px; color: var(--muted); }
+.intro p:first-child { margin-top: 0; }
+.meta { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+
+/* Contents, filter */
+.toc { margin-top: 24px; }
+.toc h2 { margin-top: 0; font-size: 16px; border: 0; }
+.toc ol, .toc ul { margin: 0; padding-left: 20px; }
+.toc > ol > li > ul { display: flex; flex-wrap: wrap; gap: 2px 28px; font-size: 13px; padding-left: 0; list-style: none; }
+.filter-bar { display: flex; gap: 8px; margin: 22px 0 0; }
+.filter-bar input { flex: 1; padding: 8px 10px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--code-bg); color: var(--text); font: inherit; }
+.filter-bar input::placeholder { color: var(--muted); }
+.filter-bar button { padding: 5px 23px; border: 2px solid #808080; border-radius: var(--radius); background: transparent; color: var(--text); font: 700 14px var(--sans); cursor: pointer; transition: all 0.3s; }
+.filter-bar button:hover { box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.3); }
+
+/* Tag groups */
+.tag { margin: 18px 0; }
+.tag-head h2 { margin: 0; padding: 0; border: 0; }
+.tag-head { display: flex; align-items: center; gap: 4px; padding: 10px 20px 10px 10px; border-bottom: 1px solid var(--line); }
+details.op > summary::-webkit-details-marker, details.model > summary::-webkit-details-marker { display: none; }
+.tag-desc { color: var(--text); font-size: 14px; font-weight: 400; padding: 0 10px; flex: 1; }
+.count { font-size: 12px; color: var(--muted); }
+
+/* Operation rows */
+details.op { --c: var(--get); margin: 0 0 15px; border: 1px solid var(--c); border-radius: var(--radius); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: 0 0 3px rgba(0, 0, 0, 0.19); }
+details.m-post { --c: var(--post); } details.m-put { --c: var(--put); } details.m-delete { --c: var(--delete); }
+details.m-patch { --c: var(--patch); } details.m-head { --c: var(--head); } details.m-options { --c: var(--options); }
+details.op > summary { display: flex; align-items: center; gap: 10px; padding: 5px; cursor: pointer; list-style: none; }
+details.op[open] > summary { border-bottom: 1px solid var(--c); }
+.method { background: var(--c); color: #fff; font: 700 14px/1.2 var(--sans); min-width: 80px; padding: 6px 15px; text-align: center; border-radius: 3px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.1); }
+.path { font: 600 16px var(--mono); word-break: break-all; }
+.sum { margin-left: auto; font-size: 13px; text-align: right; max-width: 48%; }
+details.deprecated { opacity: 0.6; border-color: #ebebeb; background: hsla(0, 0%, 92%, 0.1); } details.deprecated .path { text-decoration: line-through; }
+.op-body { padding: 0 18px 16px; }
+.op-body .desc { padding: 15px 2px 0; }
+.op-body .desc p { margin: 0 0 8px; }
+.notice { background: color-mix(in srgb, var(--put) 18%, transparent); border-left: 4px solid var(--put); padding: 8px 12px; margin: 12px 0; }
+
+/* Tables (Swagger: 12px bold header, no fill, 10px rows) */
+table { width: 100%; border-collapse: collapse; margin: 0 0 14px; }
+th { text-align: left; font-size: 12px; font-weight: 700; padding: 12px 0; border-bottom: 1px solid rgba(228, 231, 238, 0.2); }
+td { vertical-align: top; padding: 10px 10px 10px 0; }
+table.fields td { border-bottom: 1px solid rgba(228, 231, 238, 0.12); }
+table.fields td:first-child { white-space: nowrap; width: 1%; }
+table.fields td:nth-child(2) { width: 22%; font: 600 12px var(--mono); }
+table.fields.addr td:nth-child(2) { width: auto; font: inherit; }
+td p { margin: 0 0 6px; } td p:last-child { margin-bottom: 0; }
+.pname { width: 24%; }
+.pn { font-weight: 700; font-size: 16px; }
+.req { color: rgba(255, 0, 0, 0.75); font-weight: 700; } .req small { font-size: 10px; font-weight: 400; }
+.ptype { font: 600 12px var(--mono); padding: 5px 0 0; }
+.ploc { font: italic 12px var(--mono); color: #808080; }
+.fmt { font-weight: 400; color: var(--muted); }
+.constraints { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+.mt { font-size: 12px; color: var(--muted); margin: 8px 0 2px; }
+td.code { font-size: 14px; width: 80px; }
+td.c2 { color: var(--post); } td.c4, td.c5 { color: var(--req); } td.c3 { color: var(--put); }
+.kw { font-weight: 700; color: var(--code); }
+.kw-dep { color: var(--put); font-weight: 700; }
+.computed { margin: 4px 0 12px; }
+
+/* Schemas */
+details.model { border: 1px solid var(--line-soft); border-radius: var(--radius); margin: 0 0 8px; }
+details.model > summary { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; cursor: pointer; list-style: none; }
+details.model h3 { font-size: 16px; }
+details.model[open] > summary { border-bottom: 1px solid var(--line-soft); }
+details.model .op-body { padding-top: 4px; }
+
+.foot { color: var(--muted); font-size: 12px; padding: 36px 20px; }
+.hidden { display: none !important; }
+@media (max-width: 720px) {
+  .hero h1 { font-size: 28px; }
+  .sum { display: none; }
+  table.fields td:first-child { white-space: normal; }
+}
+@media print { details > * { display: block; } .filter-bar, .toc { display: none; } details.op { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Monospace Lightkey API <span class="pill pill-version">0.5.0</span><a class="pill pill-license" href="https://spdx.org/licenses/GPL-3.0-only.html" title="GNU GPL v3.0">GPL-3.0</a></h1>
+    <p class="lede">Read live fixture states over HTTP and stream in OSC format over UDP for capture and replay.</p>
+    <div class="intro"><p>The agent runs on the Mac that runs Monospace Lightkey. It reads the DMX output of Lightkey over sACN. It tells you the color, intensity, pan, tilt, and every other state of the fixtures in the open project. It also records the changes in Lightkey OSC format, so you can replay them later.</p>
+<p>The agent has no password. A client <span class="kw">MUST NOT</span> reach it from an untrusted network. Use <code>allow_interfaces</code> in the settings to choose the networks that can reach it.</p>
+<p>Send Lightkey OSC commands to Lightkey on UDP port 21600. A command is <code>{&quot;a&quot;: &quot;/fixture/MH1/overrides/panAngle&quot;, &quot;v&quot;: [90.0]}</code>. The <code>a</code> key is the address. The <code>v</code> key is the list of arguments: a decimal is a float, a whole number is an integer, and text is a string. The key <code>approx</code> is <code>true</code> when the DMX value fell inside a wheel slot, so the command picks the nearest slot.</p>
+<p>A color command follows a <code>dimmer</code> command. A fixture without a dimmer channel gets <code>dimmer 1.0</code>.</p>
+<p>The agent can also send every change to other computers as OSC over UDP. See <code>docs/relay.md</code>.</p></div>
+    <p class="meta"></p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol><li><a href="#authenticated-connection">Authenticated Connection</a></li><li><a href="#tag-fixtures">Operation Fixtures</a></li><li><a href="#tag-takes">Operation Takes</a></li><li><a href="#tag-status">Operation Status</a></li><li><a href="#errors">Errors</a></li></ol>
+  </nav>
+  <div class="filter-bar">
+    <input id="filter" type="search" placeholder="Filter operations by path, method, or summary" aria-label="Filter operations">
+    <button type="button" id="expand-all">Expand all</button>
+    <button type="button" id="collapse-all">Collapse all</button>
+  </div>
+  
+  <section id="authenticated-connection"><h2>Authenticated Connection</h2>
+<h3>Base URL</h3>
+<p>Add the path of each operation to this address.</p>
+<pre class="example"><code>http://127.0.0.1:8770</code></pre>
+<p>The address is <code>http://{host}:{port}</code>. Change these values to match your setup.</p><table class="fields"><thead><tr><th>Name</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>host</code></td><td><code>127.0.0.1</code></td><td>The address of the Lightkey Mac. Use 127.0.0.1 on that Mac.</td></tr><tr><td><code>port</code></td><td><code>8770</code></td><td>The <code>port</code> setting of the agent.</td></tr></tbody></table>
+<h3>Authentication</h3>
+<p>This API has no authentication. Send each request without credentials.</p>
+<h3>Limits</h3><ul><li>The fixtures show the result of cues, overrides, and effects. The agent cannot say which one caused a change.</li><li>A replay holds the fixtures that it controls. Send <code>/fixture/&lt;name&gt;/overrides/clear</code> to give them back to the cues.</li><li>Wheel and gobo positions replay to the right slot, not to the exact DMX value. Pan speed and tilt speed have no OSC command.</li><li>Over OSC, Lightkey sees a multi-beam fixture as one fixture. It gets the average color.</li><li>Over Wi-Fi, the sACN timing is not reliable. Use a wired network.</li></ul>
+</section>
+  <section id="operations">
+<div class="tag" id="tag-fixtures"><div class="tag-head"><h2>Operation Fixtures</h2><span class="tag-desc">Read the fixtures of the open Lightkey project and their live state.</span><span class="count">6</span></div><details class="op m-get" id="op-listfixtures"><summary><span class="method">GET</span><span class="path">/fixtures</span><span class="sum">Returns every fixture of the open project.</span></summary><div class="op-body"><div class="desc"><p>Returns the name, profile, universe, address, and properties of each fixture.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">409</td><td><p>The agent has no fixture map yet. Run <code>lightkey_api.py export-fixtures</code> or <code>POST /fixtures/refresh</code>.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>project</code></td><td>string</td><td>The file name of the open Lightkey project.</td></tr><tr><td><code>count</code></td><td>integer</td><td>The number of fixtures.</td></tr><tr><td><code>fixtures</code></td><td>array of object</td><td>The fixtures.</td></tr><tr><td><code>fixtures[].name</code></td><td>string</td><td>The name of the fixture in Lightkey.</td></tr><tr><td><code>fixtures[].profile</code></td><td>string</td><td>The name of the fixture profile.</td></tr><tr><td><code>fixtures[].personality</code></td><td>string</td><td>The name of the mode of the profile.</td></tr><tr><td><code>fixtures[].universe</code></td><td>integer</td><td>The DMX universe of the fixture.</td></tr><tr><td><code>fixtures[].address</code></td><td>integer</td><td>The first DMX channel of the fixture. The first channel is 1.</td></tr><tr><td><code>fixtures[].channels</code></td><td>integer</td><td>The number of DMX channels that the fixture uses.</td></tr><tr><td><code>fixtures[].properties</code></td><td>array of string</td><td>The properties that the profile has. Only these properties show in the state.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;project&quot;: &quot;Show.lightkeyproj&quot;,
+  &quot;count&quot;: 2,
+  &quot;fixtures&quot;: [
+    {
+      &quot;name&quot;: &quot;P1&quot;,
+      &quot;profile&quot;: &quot;Generic RGB Par&quot;,
+      &quot;personality&quot;: &quot;3 channel&quot;,
+      &quot;universe&quot;: 1,
+      &quot;address&quot;: 1,
+      &quot;channels&quot;: 3,
+      &quot;properties&quot;: [
+        &quot;color&quot;,
+        &quot;lit&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;MH1&quot;,
+      &quot;profile&quot;: &quot;Generic Moving Head&quot;,
+      &quot;personality&quot;: &quot;16 channel&quot;,
+      &quot;universe&quot;: 1,
+      &quot;address&quot;: 4,
+      &quot;channels&quot;: 16,
+      &quot;properties&quot;: [
+        &quot;dimmer&quot;,
+        &quot;gobo&quot;,
+        &quot;lit&quot;,
+        &quot;panAngle&quot;,
+        &quot;tiltAngle&quot;,
+        &quot;zoom&quot;
+      ]
+    }
+  ]
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/fixtures&#x27;</code></pre></div></details><details class="op m-get" id="op-getfixturestate"><summary><span class="method">GET</span><span class="path">/fixtures/state</span><span class="sum">Returns the state of every fixture now.</span></summary><div class="op-body"><div class="desc"><p>Returns the decoded properties of every fixture. A fixture lists only the properties that its profile has. Values are 0 to 1. The <code>panAngle</code> and <code>tiltAngle</code> values are degrees, with the same zero as Lightkey OSC. The <code>lit</code> value is <code>true</code> when the fixture makes light now.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">409</td><td><p>The agent has no fixture map yet. Run <code>lightkey_api.py export-fixtures</code> or <code>POST /fixtures/refresh</code>.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>fixtures</code></td><td>map of string to object</td><td>The state of each fixture, by fixture name. Each value is an object of properties.</td></tr><tr><td><code>seq</code></td><td>integer</td><td>The number of the last change. Use it as <code>since</code> in the change log.</td></tr><tr><td><code>server_time</code></td><td>integer</td><td>The clock of the Lightkey Mac, in milliseconds since the Unix epoch.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;fixtures&quot;: {
+    &quot;P1&quot;: {
+      &quot;color&quot;: [
+        1.0,
+        0.0,
+        0.0
+      ],
+      &quot;lit&quot;: true
+    },
+    &quot;MH1&quot;: {
+      &quot;dimmer&quot;: 0.8,
+      &quot;panAngle&quot;: 90.0,
+      &quot;tiltAngle&quot;: 45.0,
+      &quot;gobo&quot;: 0.11,
+      &quot;zoom&quot;: 1.0,
+      &quot;lit&quot;: true
+    }
+  },
+  &quot;seq&quot;: 412,
+  &quot;server_time&quot;: 1794027080123
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/fixtures/state&#x27;</code></pre></div></details><details class="op m-get" id="op-getfixtureosc"><summary><span class="method">GET</span><span class="path">/fixtures/osc</span><span class="sum">Returns Lightkey OSC commands that give the current state.</span></summary><div class="op-body"><div class="desc"><p>Returns the OSC commands that make Lightkey show the same state as the fixtures show now.</p></div><h4>Parameters</h4><table class="params"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td class="pname"><span class="pn">fixture</span><div class="ptype">string</div><div class="ploc">(query)</div></td><td><p>The name of a fixture. Repeat the parameter to select more fixtures. Without it, the response has every fixture.</p><p class="constraints">Example: <code>MH1</code></p></td></tr></tbody></table><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">409</td><td><p>The agent has no fixture map yet. Run <code>lightkey_api.py export-fixtures</code> or <code>POST /fixtures/refresh</code>.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>commands</code></td><td>array of OscCommand</td><td>The OSC commands.</td></tr><tr><td><code>commands[].a</code></td><td>string</td><td>The OSC address, for example <code>/fixture/MH1/overrides/panAngle</code>.</td></tr><tr><td><code>commands[].v</code></td><td>array of any</td><td>The arguments. A decimal is a float, a whole number is an integer, and text is a string.</td></tr><tr><td><code>commands[].approx</code></td><td>boolean</td><td>The value is <code>true</code> when the DMX value fell inside a wheel slot. The command picks the nearest slot.</td></tr><tr><td><code>notes</code></td><td>map of string to array of string</td><td>The messages about fixtures that the agent cannot convert fully, by fixture name.</td></tr><tr><td><code>server_time</code></td><td>integer</td><td>The clock of the Lightkey Mac, in milliseconds since the Unix epoch.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;commands&quot;: [
+    {
+      &quot;a&quot;: &quot;/fixture/MH1/overrides/panAngle&quot;,
+      &quot;v&quot;: [
+        90.0
+      ]
+    },
+    {
+      &quot;a&quot;: &quot;/fixture/MH1/overrides/gobo1&quot;,
+      &quot;v&quot;: [
+        5
+      ],
+      &quot;approx&quot;: true
+    }
+  ],
+  &quot;notes&quot;: {},
+  &quot;server_time&quot;: 1794027080123
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/fixtures/osc&#x27;</code></pre></div></details><details class="op m-get" id="op-getfixturelog"><summary><span class="method">GET</span><span class="path">/fixtures/log</span><span class="sum">Returns the changes after a number.</span></summary><div class="op-body"><div class="desc"><p>Returns the fixture changes with a <code>seq</code> above the <code>since</code> value. Each change has the Lightkey OSC commands for it.</p></div><h4>Parameters</h4><table class="params"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td class="pname"><span class="pn">since</span><div class="ptype">integer</div><div class="ploc">(query)</div></td><td><p>A change number. The response has only the changes with a higher number.</p><p class="constraints">Default: <code>0</code>.</p></td></tr></tbody></table><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">400</td><td><p>The request has a wrong value.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">409</td><td><p>The agent has no fixture map yet. Run <code>lightkey_api.py export-fixtures</code> or <code>POST /fixtures/refresh</code>.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>events</code></td><td>array of object</td><td>The changes, oldest first.</td></tr><tr><td><code>events[].seq</code></td><td>integer</td><td>The number of the change.</td></tr><tr><td><code>events[].t</code></td><td>integer</td><td>The time of the change, in milliseconds since the Unix epoch.</td></tr><tr><td><code>events[].universe</code></td><td>integer</td><td>The DMX universe that changed.</td></tr><tr><td><code>events[].changes</code></td><td>map of string to object</td><td>The new values, by fixture name. Each value is an object of properties.</td></tr><tr><td><code>events[].osc</code></td><td>array of OscCommand</td><td>The OSC commands for the change.</td></tr><tr><td><code>events[].osc[].a</code></td><td>string</td><td>The OSC address, for example <code>/fixture/MH1/overrides/panAngle</code>.</td></tr><tr><td><code>events[].osc[].v</code></td><td>array of any</td><td>The arguments. A decimal is a float, a whole number is an integer, and text is a string.</td></tr><tr><td><code>events[].osc[].approx</code></td><td>boolean</td><td>The value is <code>true</code> when the DMX value fell inside a wheel slot. The command picks the nearest slot.</td></tr><tr><td><code>seq</code></td><td>integer</td><td>The number of the last change.</td></tr><tr><td><code>server_time</code></td><td>integer</td><td>The clock of the Lightkey Mac, in milliseconds since the Unix epoch.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;events&quot;: [
+    {
+      &quot;seq&quot;: 413,
+      &quot;t&quot;: 1794027081000,
+      &quot;universe&quot;: 1,
+      &quot;changes&quot;: {
+        &quot;MH1&quot;: {
+          &quot;panAngle&quot;: 91.0
+        }
+      },
+      &quot;osc&quot;: [
+        {
+          &quot;a&quot;: &quot;/fixture/MH1/overrides/panAngle&quot;,
+          &quot;v&quot;: [
+            91.0
+          ]
+        }
+      ]
+    }
+  ],
+  &quot;seq&quot;: 413,
+  &quot;server_time&quot;: 1794027081500
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/fixtures/log&#x27;</code></pre></div></details><details class="op m-get" id="op-getlevels"><summary><span class="method">GET</span><span class="path">/levels</span><span class="sum">Returns the raw DMX levels.</span></summary><div class="op-body"><div class="desc"><p>Returns the DMX levels of each universe, as a list of numbers from 0 to 255.</p></div><h4>Parameters</h4><table class="params"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td class="pname"><span class="pn">u</span><div class="ptype">integer</div><div class="ploc">(query)</div></td><td><p>A universe number. Repeat the parameter to select more universes. Without it, the response has every universe.</p><p class="constraints">Example: <code>1</code></p></td></tr></tbody></table><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>levels</code></td><td>map of string to array of integer</td><td>The levels of each universe, by universe number.</td></tr><tr><td><code>server_time</code></td><td>integer</td><td>The clock of the Lightkey Mac, in milliseconds since the Unix epoch.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;levels&quot;: {
+    &quot;1&quot;: [
+      255,
+      0,
+      0,
+      204
+    ]
+  },
+  &quot;server_time&quot;: 1794027080123
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/levels&#x27;</code></pre></div></details><details class="op m-post" id="op-refreshfixtures"><summary><span class="method">POST</span><span class="path">/fixtures/refresh</span><span class="sum">Reads the open project again now.</span></summary><div class="op-body"><div class="desc"><p>The agent re-reads the open Lightkey project by itself every <code>project_check_s</code> seconds. Use this request to read it now, for example after you add a fixture. The agent replaces the fixture map only when the fixtures differ. One read runs at a time. Send an empty body.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The agent read the project.</p></td></tr><tr><td class="code c4">403</td><td><p>The agent cannot read the folder, or the request came in on an interface that the settings do not allow.</p><p class="mt"><code>application/json</code> &middot; object</p></td></tr><tr><td class="code c4">409</td><td><p>The agent cannot read the project now. The earlier map stays in use.</p><p class="mt"><code>application/json</code> &middot; object</p></td></tr><tr><td class="code c4">422</td><td><p>The agent cannot read the file. The earlier map stays in use.</p><p class="mt"><code>application/json</code> &middot; object</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>ok</code></td><td>boolean</td><td>The value is always <code>true</code>.</td></tr><tr><td><code>project</code></td><td>string</td><td>The file name of the open project.</td></tr><tr><td><code>count</code></td><td>integer</td><td>The number of fixtures.</td></tr><tr><td><code>map</code></td><td>integer</td><td>The number of the fixture map. It is the modification time of <code>fixtures.json</code>, in seconds.</td></tr><tr><td><code>changed</code></td><td>boolean</td><td>The value is <code>false</code> when the fixtures are the same as in the current map. The map and its number stay as they are.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;ok&quot;: true,
+  &quot;project&quot;: &quot;Show.lightkeyproj&quot;,
+  &quot;count&quot;: 66,
+  &quot;map&quot;: 1794027080,
+  &quot;changed&quot;: true
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X POST &#x27;http://127.0.0.1:8770/fixtures/refresh&#x27;</code></pre></div></details></div>
+<div class="tag" id="tag-takes"><div class="tag-head"><h2>Operation Takes</h2><span class="tag-desc">Record changes in OSC format, then read or delete the saved takes.</span><span class="count">6</span></div><details class="op m-post" id="op-startrecording"><summary><span class="method">POST</span><span class="path">/record/start</span><span class="sum">Starts a take.</span></summary><div class="op-body"><div class="desc"><p>Starts to record the changes of the fixtures in Lightkey OSC format. One take records at a time. The agent saves the take when you stop it. All keys of the body are optional.</p></div><h4>Request Body</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>string</td><td>The name of the take. It is also the file name.</td></tr><tr><td><code>fixtures</code></td><td>array of string</td><td>The names of the fixtures to record. Without it, the take can hold every fixture.</td></tr><tr><td><code>scope</code></td><td>string</td><td>The value <code>changed</code> starts only the fixtures that change during the take. The value <code>all</code> starts every fixture. <span class="constraints">Possible values: <code>changed</code>, <code>all</code>. Default: <code>&quot;changed&quot;</code>.</span></td></tr></tbody></table><pre class="example"><code>{
+  &quot;name&quot;: &quot;Song 1&quot;,
+  &quot;fixtures&quot;: [
+    &quot;MH1&quot;
+  ],
+  &quot;scope&quot;: &quot;changed&quot;
+}</code></pre><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The take started.</p></td></tr><tr><td class="code c4">400</td><td><p>The request has a wrong value.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">409</td><td><p>A take records now, or the agent has no fixture map.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>string</td><td>The name of the take.</td></tr><tr><td><code>started_ms</code></td><td>integer</td><td>The start time, in milliseconds since the Unix epoch.</td></tr><tr><td><code>scope</code></td><td>string</td><td>The value is <code>changed</code> or <code>all</code>.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;name&quot;: &quot;Song 1&quot;,
+  &quot;started_ms&quot;: 1794027080123,
+  &quot;scope&quot;: &quot;changed&quot;
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X POST &#x27;http://127.0.0.1:8770/record/start&#x27; \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;name&quot;: &quot;Song 1&quot;, &quot;fixtures&quot;: [&quot;MH1&quot;], &quot;scope&quot;: &quot;changed&quot;}&#x27;</code></pre></div></details><details class="op m-post" id="op-stoprecording"><summary><span class="method">POST</span><span class="path">/record/stop</span><span class="sum">Stops the take and saves it.</span></summary><div class="op-body"><div class="desc"><p>Stops the take that records now and saves it as a file in the <code>takes</code> folder. Send an empty body.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The agent saved the take.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">409</td><td><p>No take records now.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>string</td><td>The name of the take.</td></tr><tr><td><code>path</code></td><td>string</td><td>The path of the saved file on the Lightkey Mac.</td></tr><tr><td><code>duration</code></td><td>number</td><td>The length of the take, in seconds.</td></tr><tr><td><code>events</code></td><td>integer</td><td>The number of timed events.</td></tr><tr><td><code>commands</code></td><td>integer</td><td>The number of OSC commands in the take.</td></tr><tr><td><code>truncated</code></td><td>boolean</td><td>The value is <code>true</code> when the take reached the event limit and lost later events.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;name&quot;: &quot;Song 1&quot;,
+  &quot;path&quot;: &quot;/Users/show/Library/Application Support/LightkeyAPI/takes/Song 1.take.json&quot;,
+  &quot;duration&quot;: 212.4,
+  &quot;events&quot;: 530,
+  &quot;commands&quot;: 1204,
+  &quot;truncated&quot;: false
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X POST &#x27;http://127.0.0.1:8770/record/stop&#x27;</code></pre></div></details><details class="op m-get" id="op-getrecordingstatus"><summary><span class="method">GET</span><span class="path">/record</span><span class="sum">Returns the recording status.</span></summary><div class="op-body"><div class="desc"><p>Tells you whether a take records now.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>recording</code></td><td>boolean</td><td>The value is <code>true</code> when a take records now.</td></tr><tr><td><code>name</code></td><td>string</td><td>The name of the take. It is present only while a take records.</td></tr><tr><td><code>seconds</code></td><td>number</td><td>The time since the take started. It is present only while a take records.</td></tr><tr><td><code>events</code></td><td>integer</td><td>The number of events so far. It is present only while a take records.</td></tr><tr><td><code>fixtures</code></td><td>array of string</td><td>The fixtures that the take records. It is present only while a take records.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;recording&quot;: true,
+  &quot;name&quot;: &quot;Song 1&quot;,
+  &quot;seconds&quot;: 12.5,
+  &quot;events&quot;: 31,
+  &quot;fixtures&quot;: [
+    &quot;MH1&quot;
+  ]
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/record&#x27;</code></pre></div></details><details class="op m-get" id="op-listtakes"><summary><span class="method">GET</span><span class="path">/takes</span><span class="sum">Returns the saved takes.</span></summary><div class="op-body"><div class="desc"><p>Returns one entry for each saved take.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>takes</code></td><td>array of object</td><td>The saved takes.</td></tr><tr><td><code>takes[].name</code></td><td>string</td><td>The name of the take.</td></tr><tr><td><code>takes[].created</code></td><td>string</td><td>The time that the agent saved the take.</td></tr><tr><td><code>takes[].duration</code></td><td>number</td><td>The length of the take, in seconds.</td></tr><tr><td><code>takes[].events</code></td><td>integer</td><td>The number of timed events.</td></tr><tr><td><code>takes[].fixtures</code></td><td>array of string</td><td>The fixtures that the take records. An empty list means that it records every fixture.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;takes&quot;: [
+    {
+      &quot;name&quot;: &quot;Song 1&quot;,
+      &quot;created&quot;: &quot;2026-11-12T20:15:01-0800&quot;,
+      &quot;duration&quot;: 212.4,
+      &quot;events&quot;: 530,
+      &quot;fixtures&quot;: []
+    }
+  ]
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/takes&#x27;</code></pre></div></details><details class="op m-get" id="op-gettake"><summary><span class="method">GET</span><span class="path">/takes/{name}</span><span class="sum">Returns one take.</span></summary><div class="op-body"><div class="desc"><p>Returns the starting OSC state of the take and its timed OSC commands.</p>
+<p>To replay a take, send the <code>initial</code> commands at once. Then send each <code>events</code> entry <code>lead</code> seconds before its <code>at</code> time. OSC takes about <code>lead</code> seconds to reach the lights. When the take ends, send <code>/fixture/&lt;name&gt;/overrides/clear</code> for each fixture. Send it twice. A single wildcard clear can leave fixtures held.</p></div><h4>Parameters</h4><table class="params"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td class="pname"><span class="pn">name</span> <span class="req">* <small>required</small></span><div class="ptype">string</div><div class="ploc">(path)</div></td><td><p>The name of the take. Encode a space as <code>%20</code>.</p><p class="constraints">Example: <code>Song%201</code></p></td></tr></tbody></table><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">404</td><td><p>No take has this name.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>format</code></td><td>integer</td><td>The version of the take file format. It is <code>1</code>.</td></tr><tr><td><code>name</code></td><td>string</td><td>The name of the take.</td></tr><tr><td><code>created</code></td><td>string</td><td>The time that the agent saved the take.</td></tr><tr><td><code>project</code></td><td>string</td><td>The Lightkey project that Lightkey had open.</td></tr><tr><td><code>duration</code></td><td>number</td><td>The length of the take, in seconds.</td></tr><tr><td><code>scope</code></td><td>string</td><td>The value is <code>changed</code> or <code>all</code>.</td></tr><tr><td><code>fixtures</code></td><td>array of string</td><td>The fixtures that the take records. An empty list means every fixture.</td></tr><tr><td><code>initial</code></td><td>array of OscCommand</td><td>The OSC commands that set the starting state. Send them at once.</td></tr><tr><td><code>initial[].a</code></td><td>string</td><td>The OSC address, for example <code>/fixture/MH1/overrides/panAngle</code>.</td></tr><tr><td><code>initial[].v</code></td><td>array of any</td><td>The arguments. A decimal is a float, a whole number is an integer, and text is a string.</td></tr><tr><td><code>initial[].approx</code></td><td>boolean</td><td>The value is <code>true</code> when the DMX value fell inside a wheel slot. The command picks the nearest slot.</td></tr><tr><td><code>events</code></td><td>array of object</td><td>The timed changes.</td></tr><tr><td><code>events[].at</code></td><td>number</td><td>The time from the start of the take, in seconds.</td></tr><tr><td><code>events[].osc</code></td><td>array of OscCommand</td><td>The OSC commands to send.</td></tr><tr><td><code>events[].osc[].a</code></td><td>string</td><td>The OSC address, for example <code>/fixture/MH1/overrides/panAngle</code>.</td></tr><tr><td><code>events[].osc[].v</code></td><td>array of any</td><td>The arguments. A decimal is a float, a whole number is an integer, and text is a string.</td></tr><tr><td><code>events[].osc[].approx</code></td><td>boolean</td><td>The value is <code>true</code> when the DMX value fell inside a wheel slot. The command picks the nearest slot.</td></tr><tr><td><code>lead</code></td><td>number</td><td>The seconds that OSC takes to reach the lights. Send each command this long before its <code>at</code> time.</td></tr><tr><td><code>truncated</code></td><td>boolean</td><td>The value is <code>true</code> when the take reached the event limit and lost later events.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;format&quot;: 1,
+  &quot;name&quot;: &quot;Song 1&quot;,
+  &quot;duration&quot;: 212.4,
+  &quot;lead&quot;: 0.045,
+  &quot;initial&quot;: [
+    {
+      &quot;a&quot;: &quot;/fixture/P1/overrides/dimmer&quot;,
+      &quot;v&quot;: [
+        1.0
+      ]
+    }
+  ],
+  &quot;events&quot;: [
+    {
+      &quot;at&quot;: 3.25,
+      &quot;osc&quot;: [
+        {
+          &quot;a&quot;: &quot;/fixture/P1/overrides/color&quot;,
+          &quot;v&quot;: [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/takes/{name}&#x27;</code></pre></div></details><details class="op m-delete" id="op-deletetake"><summary><span class="method">DELETE</span><span class="path">/takes/{name}</span><span class="sum">Deletes one take.</span></summary><div class="op-body"><div class="desc"><p>Deletes the file of the take.</p></div><h4>Parameters</h4><table class="params"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td class="pname"><span class="pn">name</span> <span class="req">* <small>required</small></span><div class="ptype">string</div><div class="ploc">(path)</div></td><td><p>The name of the take. Encode a space as <code>%20</code>.</p><p class="constraints">Example: <code>Song%201</code></p></td></tr></tbody></table><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The agent deleted the take.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr><tr><td class="code c4">404</td><td><p>No take has this name.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>deleted</code></td><td>boolean</td><td>The value is always <code>true</code>.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;deleted&quot;: true
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X DELETE &#x27;http://127.0.0.1:8770/takes/{name}&#x27;</code></pre></div></details></div>
+<div class="tag" id="tag-status"><div class="tag-head"><h2>Operation Status</h2><span class="tag-desc">Read the health of the agent and of the live stream.</span><span class="count">3</span></div><details class="op m-get" id="op-gethealth"><summary><span class="method">GET</span><span class="path">/health</span><span class="sum">Returns the health of the agent.</span></summary><div class="op-body"><div class="desc"><p>Tells you whether the agent runs, whether Lightkey sends DMX, and whether the fixture map matches the open project. A helper older than 0.5.0 has no <code>version</code>.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>ok</code></td><td>boolean</td><td>The value is <code>true</code> when the agent runs.</td></tr><tr><td><code>lightkey</code></td><td>boolean</td><td>The value is <code>true</code> when the agent gets DMX from Lightkey.</td></tr><tr><td><code>error</code></td><td>string or null</td><td>The last error, or <code>null</code>.</td></tr><tr><td><code>dmx_age_ms</code></td><td>integer or null</td><td>The age of the last DMX frame, in milliseconds. It is <code>null</code> before the first frame.</td></tr><tr><td><code>reads</code></td><td>integer</td><td>The number of cue reads. It is present only when the <code>cues</code> setting is on.</td></tr><tr><td><code>version</code></td><td>string</td><td>The version of the agent.</td></tr><tr><td><code>fixture_map</code></td><td>object or null</td><td>The fixture map. It is <code>null</code> until a map exists.</td></tr><tr><td><code>fixture_map.project</code></td><td>string</td><td>The file name of the project.</td></tr><tr><td><code>fixture_map.count</code></td><td>integer</td><td>The number of fixtures.</td></tr><tr><td><code>fixture_map.read_at</code></td><td>integer</td><td>When the project was last read, in milliseconds since the Unix epoch.</td></tr><tr><td><code>fixture_map.map</code></td><td>integer</td><td>The number of the map. The relay hello sends it as its last value. It is the modification time of <code>fixtures.json</code>, in seconds.</td></tr><tr><td><code>watch</code></td><td>object</td><td>The check of the open project.</td></tr><tr><td><code>watch.enabled</code></td><td>boolean</td><td>The value is <code>true</code> when the agent checks the open project.</td></tr><tr><td><code>watch.interval_s</code></td><td>integer</td><td>The seconds between checks. It is the <code>project_check_s</code> setting.</td></tr><tr><td><code>watch.last_check_at</code></td><td>integer</td><td>The time of the last check, in milliseconds since the Unix epoch.</td></tr><tr><td><code>watch.open_project</code></td><td>string</td><td>The file name of the project that Lightkey has open.</td></tr><tr><td><code>watch.state</code></td><td>string</td><td>The result of the latest check. In every state except <code>ok</code> and <code>changed</code>, the earlier map stays in use.</p>
+<ul><li><code>ok</code>: the map matches the open project.</li><li><code>changed</code>: the latest check replaced the map.</li><li><code>lightkey_closed</code>: Lightkey is closed.</li><li><code>no_project</code>: Lightkey has no saved project open.</li><li><code>permission_denied</code>: macOS blocks a folder. The <code>folder</code> and <code>detail</code> values say what to allow.</li><li><code>unreadable</code>: the agent cannot read the file or cannot save the map.</li></ul> <span class="constraints">Possible values: <code>ok</code>, <code>changed</code>, <code>lightkey_closed</code>, <code>no_project</code>, <code>permission_denied</code>, <code>unreadable</code>.</span></td></tr><tr><td><code>watch.folder</code></td><td>string or null</td><td>The folder that macOS blocks. It is <code>null</code> when macOS blocks none.</td></tr><tr><td><code>watch.detail</code></td><td>string or null</td><td>The text that says what to allow, or <code>null</code>.</td></tr><tr><td><code>watch.folders</code></td><td>map of string to string</td><td>The answer of macOS about the folders <code>~/Documents</code> and <code>~/Downloads</code>. Each value is <code>allowed</code>, <code>denied</code>, or <code>unknown</code>.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;ok&quot;: true,
+  &quot;lightkey&quot;: true,
+  &quot;error&quot;: null,
+  &quot;dmx_age_ms&quot;: 23,
+  &quot;reads&quot;: 0,
+  &quot;version&quot;: &quot;0.5.0&quot;,
+  &quot;fixture_map&quot;: {
+    &quot;project&quot;: &quot;Show.lightkeyproj&quot;,
+    &quot;count&quot;: 66,
+    &quot;read_at&quot;: 1794027080123,
+    &quot;map&quot;: 1794027080
+  },
+  &quot;watch&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;interval_s&quot;: 180,
+    &quot;last_check_at&quot;: 1794027200000,
+    &quot;open_project&quot;: &quot;Show.lightkeyproj&quot;,
+    &quot;state&quot;: &quot;ok&quot;,
+    &quot;folder&quot;: null,
+    &quot;detail&quot;: null,
+    &quot;folders&quot;: {
+      &quot;Documents&quot;: &quot;allowed&quot;,
+      &quot;Downloads&quot;: &quot;allowed&quot;
+    }
+  }
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/health&#x27;</code></pre></div></details><details class="op m-get" id="op-gettime"><summary><span class="method">GET</span><span class="path">/time</span><span class="sum">Returns the clock of the Lightkey Mac.</span></summary><div class="op-body"><div class="desc"><p>Use this request to measure the clock offset between your computer and the Lightkey Mac.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>t</code></td><td>integer</td><td>The time, in milliseconds since the Unix epoch.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;t&quot;: 1794027080123
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/time&#x27;</code></pre></div></details><details class="op m-get" id="op-getrelaystatus"><summary><span class="method">GET</span><span class="path">/relay</span><span class="sum">Returns the status of the live stream.</span></summary><div class="op-body"><div class="desc"><p>Tells you about the UDP stream of changes. <code>docs/relay.md</code> describes the stream.</p></div><h4>Responses</h4><table class="params"><thead><tr><th>Code</th><th>Description</th></tr></thead><tbody><tr><td class="code c2">200</td><td><p>The request succeeded.</p></td></tr><tr><td class="code c4">403</td><td><p>The request came in on an interface that the <code>allow_interfaces</code> setting does not allow.</p><p class="mt"><code>application/json</code> &middot; <a href="#errors">Error</a> (see Errors)</p></td></tr></tbody></table><h4>Response Body (200)</h4><p class="mt"><code>application/json</code> &middot; object</p><table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>enabled</code></td><td>boolean</td><td>The value is <code>true</code> when the stream is on.</td></tr><tr><td><code>port</code></td><td>integer</td><td>The UDP port of the stream. It is the <code>relay_port</code> setting.</td></tr><tr><td><code>stream</code></td><td>integer</td><td>The number of this stream. It changes when the agent starts again.</td></tr><tr><td><code>subscribers</code></td><td>array of object</td><td>The computers that get the stream.</td></tr><tr><td><code>subscribers[].address</code></td><td>string</td><td>The address and port of the receiver.</td></tr><tr><td><code>subscribers[].static</code></td><td>boolean</td><td>The value is <code>true</code> when the settings name the receiver.</td></tr><tr><td><code>subscribers[].packets</code></td><td>integer</td><td>The packets sent to this receiver.</td></tr><tr><td><code>subscribers[].idle_s</code></td><td>number or null</td><td>The seconds since the receiver last sent a message.</td></tr><tr><td><code>packets_sent</code></td><td>integer</td><td>The packets sent to all receivers.</td></tr><tr><td><code>dropped</code></td><td>integer</td><td>The packets that the agent dropped.</td></tr></tbody></table><pre class="example"><code>{
+  &quot;enabled&quot;: true,
+  &quot;port&quot;: 21700,
+  &quot;stream&quot;: 1204411712,
+  &quot;subscribers&quot;: [
+    {
+      &quot;address&quot;: &quot;10.30.0.5:53211&quot;,
+      &quot;static&quot;: false,
+      &quot;packets&quot;: 812,
+      &quot;idle_s&quot;: 1.2
+    }
+  ],
+  &quot;packets_sent&quot;: 812,
+  &quot;dropped&quot;: 0
+}</code></pre><h4>Example Request</h4><pre class="example"><code>curl -X GET &#x27;http://127.0.0.1:8770/relay&#x27;</code></pre></div></details></div>
+</section>
+  <section id="errors"><h2>Errors</h2>
+<p>A request that fails gets a status code of 400 or higher. The response body has these fields.</p>
+<table class="fields"><thead><tr><th>Field Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>error</code></td><td>string</td><td>A message for a person.</td></tr></tbody></table>
+<pre class="example"><code>{
+  &quot;error&quot;: &quot;string&quot;
+}</code></pre>
+</section>
+  
+  
+</main>
+<footer class="wrap foot">Generated from the OpenAPI description. Do not edit this file by hand.</footer>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Open the target of a deep link, and every group around it.
+  function openHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    for (var n = el; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+
+  $('#expand-all').addEventListener('click', function () { all('details').forEach(function (d) { d.open = true; }); });
+  $('#collapse-all').addEventListener('click', function () { all('details.op, details.model').forEach(function (d) { d.open = false; }); });
+
+  // Filter operations by text. Hide a tag group when it has no visible operation.
+  $('#filter').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    all('details.op').forEach(function (op) {
+      var s = $('summary', op).textContent.toLowerCase();
+      op.classList.toggle('hidden', q !== '' && s.indexOf(q) === -1);
+    });
+    all('.tag').forEach(function (t) {
+      var visible = all('details.op', t).some(function (o) { return !o.classList.contains('hidden'); });
+      t.classList.toggle('hidden', q !== '' && !visible);
+    });
+  });
+})();
+</script>
+</body>
+</html>
