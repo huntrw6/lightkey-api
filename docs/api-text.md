@@ -137,7 +137,6 @@ Returns the name, profile, universe, address, and properties of each fixture.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/fixtures'
 ```
-
 </details>
 
 <details>
@@ -195,7 +194,6 @@ The `lit` value is `true` when the fixture makes light now.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/fixtures/state'
 ```
-
 </details>
 
 <details>
@@ -257,7 +255,6 @@ Returns the OSC commands that make Lightkey show the same state as the fixtures 
 ```bash
 curl -X GET 'http://127.0.0.1:8770/fixtures/osc'
 ```
-
 </details>
 
 <details>
@@ -330,7 +327,6 @@ Returns the fixture changes with a `seq` above the `since` value. Each change ha
 ```bash
 curl -X GET 'http://127.0.0.1:8770/fixtures/log'
 ```
-
 </details>
 
 <details>
@@ -379,7 +375,6 @@ Returns the DMX levels of each universe, as a list of numbers from 0 to 255.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/levels'
 ```
-
 </details>
 
 <details>
@@ -425,7 +420,6 @@ One read runs at a time. Send an empty body.
 ```bash
 curl -X POST 'http://127.0.0.1:8770/fixtures/refresh'
 ```
-
 </details>
 
 ## Operation Takes
@@ -492,7 +486,6 @@ curl -X POST 'http://127.0.0.1:8770/record/start' \
   -H 'Content-Type: application/json' \
   -d '{"name": "Song 1", "fixtures": ["MH1"], "scope": "changed"}'
 ```
-
 </details>
 
 <details>
@@ -537,7 +530,6 @@ Stops the take that records now and saves it as a file in the `takes` folder. Se
 ```bash
 curl -X POST 'http://127.0.0.1:8770/record/stop'
 ```
-
 </details>
 
 <details>
@@ -581,7 +573,6 @@ Tells you whether a take records now.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/record'
 ```
-
 </details>
 
 <details>
@@ -628,7 +619,6 @@ Returns one entry for each saved take.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/takes'
 ```
-
 </details>
 
 <details>
@@ -717,7 +707,6 @@ Send it twice. A single wildcard clear can leave fixtures held.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/takes/{name}'
 ```
-
 </details>
 
 <details>
@@ -758,7 +747,6 @@ Deletes the file of the take.
 ```bash
 curl -X DELETE 'http://127.0.0.1:8770/takes/{name}'
 ```
-
 </details>
 
 ## Operation Status
@@ -840,7 +828,6 @@ A helper older than 0.5.0 has no `version`.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/health'
 ```
-
 </details>
 
 <details>
@@ -874,7 +861,6 @@ Use this request to measure the clock offset between your computer and the Light
 ```bash
 curl -X GET 'http://127.0.0.1:8770/time'
 ```
-
 </details>
 
 <details>
@@ -929,7 +915,6 @@ Tells you about the UDP stream of changes. `docs/relay.md` describes the stream.
 ```bash
 curl -X GET 'http://127.0.0.1:8770/relay'
 ```
-
 </details>
 
 ## Errors
